@@ -26,99 +26,81 @@ void    pa(t_stack **sa, t_stack **sb)
     *sa = tmp;
 }
 
-void    ra(t_stack **sa)
+static void    rotate_stack(t_stack **s)
 {
     t_stack *tmp;
     t_stack *last;
 
-    if(!*sa || !(*sa) -> next)
+    if(!*s || !(*s) -> next)
         return ;
     
-    tmp = *sa;
-    *sa = (*sa) -> next;
+    tmp = *s;
+    *s = (*s) -> next;
 
-    last = *sa;
+    last = *s;
     while(last -> next != NULL)
         last = last -> next;
 
     last -> next = tmp;
     tmp -> next = NULL;
 }
-
+void    ra(t_stack **sa)
+{
+    rotate_stack(sa);
+}
 void    rb(t_stack **sb)
 {
-    t_stack *tmp;
-    t_stack *last;
-
-    if(!*sb || !(*sb) -> next)
-        return ;
-    
-    tmp = *sb;
-    *sb = (*sb) -> next;
-
-    last = *sb;
-    while(last -> next != NULL)
-        last = last -> next;
-
-    last -> next = tmp;
-    tmp -> next = NULL;
+    rotate_stack(sb);
 }
 
 void    rr(t_stack **sa, t_stack **sb)
 {
-    ra(sa);
-    rb(sb);
+    rotate_stack(sa);
+    rotate_stack(sb);
 }
 
-void    swapa(t_stack **sa)
+static void    swap_stack(t_stack **s)
 {
     t_stack *first;
     t_stack *second;
 
-    if(!*sa || !(*sa) -> next)
+    if(!*s || !(*s) -> next)
         return ;
 
-    first = *sa;
-    second = (*sa) -> next;
+    first = *s;
+    second = (*s) -> next;
     
     first -> next = second -> next;
     second -> next = first;
-    *sa = second;
+    *s = second;
+}
+void    sa(t_stack **sa)
+{
+    swap_stack(sa);
 }
 
-void    swapb(t_stack **sb)
+void    sb(t_stack **sb)
 {
-    t_stack *first;
-    t_stack *second;
-
-    if(!*sb || !(*sb) -> next)
-        return ;
-    
-    first = *sb;
-    second = (*sb) -> next;
-
-    first -> next = second -> next;
-    second -> next = first;
-    *sb = second;
+    swap_stack(sb);
 }
 
 void    ss(t_stack **sa, t_stack **sb)
 {
-    swapa(sa);
-    swapb(sb);
+    swap_stack(sa);
+    swap_stack(sb);
 }
 
-void rra(t_stack **sa)
+static void reverse_rotate_stack(t_stack **s)
 {
     t_stack *first;
     t_stack *last;
     t_stack *before_last;
 
-    if(!*sa || !(*sa) -> next)
+    if(!*s || !(*s) -> next)
         return ;
-    first = *sa;
+    first = *s;
 
-    last = *sa;
+    last = *s;
     while(last -> next != NULL)
     {
 
@@ -128,32 +110,19 @@ void rra(t_stack **sa)
 
     before_last -> next = NULL;
     last -> next = first;
-    *sa = last;
+    *s = last;
 }
-
+void rra(t_stack **sa)
+{
+    reverse_rotate_stack(sa);
+}
 void rrb(t_stack **sb)
 {
-    t_stack *first;
-    t_stack *last;
-    t_stack *before_last;
-
-    if(!*sb || !(*sb) -> next)
-        return ;
-    first = *sb;
-
-    last = *sb;
-    while(last -> next != NULL)
-    {
-        before_last = last;
-        last  = last -> next;
-    }
-    before_last -> next = NULL;
-    last -> next = first;
-    *sb = last;
+    reverse_rotate_stack(sb);
 }
 
 void rrr(t_stack **sa , t_stack **sb)
 {
-    rra(sa);
-    rrb(sb);
+    reverse_rotate_stack(sa);
+    reverse_rotate_stack(sb);
 }
