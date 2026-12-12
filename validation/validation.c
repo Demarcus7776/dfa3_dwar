@@ -49,7 +49,7 @@ static int same_number(char *s1, char *s2)
     return (s1[i] == '\0' && s2[d] == '\0');
 }
 
-int check_INT(char *str)
+static int check_INT(char *str)
 {
     int i;
     int sign;
