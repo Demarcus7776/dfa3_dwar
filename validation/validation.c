@@ -1,5 +1,6 @@
+#include "push_swap.h"
 
-static int is_number(char *str)
+static int  is_number(char *str)
 {
     int i;
 
@@ -20,7 +21,7 @@ static int is_number(char *str)
     return (1);
 }
 
-static int same_number(char *s1, char *s2)
+static int  same_number(char *s1, char *s2)
 {
     int i;
     int d;
@@ -31,14 +32,16 @@ static int same_number(char *s1, char *s2)
         i++;
     if (s2[d] == '+' || s2[d] == '-')
         d++;
-    if (s1[0] == '-' && s2[0] != '-')
-        return (0);
-    if (s2[0] == '-' && s1[0] != '-')
-        return (0);
     while (s1[i] == '0')
         i++;
     while (s2[d] == '0')
         d++;
+    if (s1[i] == '\0' && s2[d] == '\0')
+        return (1);
+    if (s1[0] == '-' && s2[0] != '-')
+        return (0);
+    if (s2[0] == '-' && s1[0] != '-')
+        return (0);
     while (s1[i] && s2[d])
     {
         if (s1[i] != s2[d])
@@ -49,30 +52,36 @@ static int same_number(char *s1, char *s2)
     return (s1[i] == '\0' && s2[d] == '\0');
 }
 
-static int check_INT(char *str)
+static int  check_INT(char *str)
 {
-    int i;
-    int sign;
-    long long result;
+    int         i;
+    int         sign;
+    long long   result;
+    long long   limit;
+    int         digit;
 
+    i = 0;
     sign = 1;
     result = 0;
-    i = 0;
     if (str[i] == '+' || str[i] == '-')
     {
         if (str[i] == '-')
-            sign = -sign;
+            sign = -1;
         i++;
     }
+    if (sign == -1)
+        limit = 2147483648LL;
+    else
+        limit = 2147483647LL;
     while (str[i])
     {
-        result = result * 10 + (str[i] - '0');
+        digit = str[i] - '0';
+        if (result > (limit - digit) / 10)
+            return (0);
+        result = result * 10 + digit;
         i++;
     }
-    result = result * sign;
-    if (result >= -2147483648 && result <= 2147483647)
-        return (1);
-    return (0);
+    return (1);
 }
 
 int validate_input(int ac, char **av)
@@ -83,35 +92,25 @@ int validate_input(int ac, char **av)
     if (ac < 2)
         return (0);
     j = 1;
-    while (av[j])
+    while (j < ac)
     {
         if (!is_number(av[j]))
+            return (0);
+        if (!check_INT(av[j]))
             return (0);
         j++;
     }
     j = 1;
-    while (av[j])
+    while (j < ac)
     {
-        if (!check_INT(av[j]))
-            return (0);
         k = j + 1;
-        while (av[k])
+        while (k < ac)
         {
             if (same_number(av[j], av[k]))
                 return (0);
             k++;
         }
-        
         j++;
     }
     return (1);
-}
-\\kin movhkil dyal lover flow ila drna chi ra9m kbir affff
-#include <stdio.h>
-int main(int ac, char **av)
-{
-    if (validate_input(ac,av))
-        printf("mzyana l7wa\n");
-    else
-        printf("nooo_azbi\n");
 }

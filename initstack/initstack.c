@@ -1,3 +1,5 @@
+#include "push_swap.h"
+
 static int	ft_atoi(char *str)
 {
 	int	i;

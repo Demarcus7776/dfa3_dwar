@@ -23,6 +23,7 @@ void    rrr(t_stack **sa , t_stack **sb);
 t_stack	*initstack(int ac, char **av);
 void	ft_lstclear(t_stack **lst);
 int validate_input(int ac, char **av);
+int is_sorted(t_stack *stack);
 
 
 #endif
