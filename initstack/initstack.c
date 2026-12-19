@@ -87,18 +87,3 @@ t_stack	*initstack(int ac, char **av)
 	}
 	return (head);
 }
-/*
-#include <stdio.h>
-int main(int ac, char **av)
-{
-    t_stack *stack_a = initstack(ac,av);
-	t_stack *habob;
-	habob = stack_a;
-	while(habob)
-	{
-		printf("%d\n", habob->val);
-        habob = habob->next;
-	}
-	ft_lstclear(&stack_a);
-}
-*/
