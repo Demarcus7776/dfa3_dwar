@@ -22,8 +22,18 @@ void    rrb(t_stack **sb);
 void    rrr(t_stack **sa , t_stack **sb);
 t_stack	*initstack(int ac, char **av);
 void	ft_lstclear(t_stack **lst);
-int validate_input(int ac, char **av);
-int is_sorted(t_stack *stack);
+int     validate_input(int ac, char **av);
+int     is_sorted(t_stack *stack);
+int     stack_size(t_stack *stack);
+double  calculate_disorder(t_stack *stack);
+void    simple_sort(t_stack **stack_a, t_stack **stack_b);
+void    coord_cmp(t_stack *stack);
+int     get_max_pos(t_stack *stack);
+int     chunk_size(int size);
+int     count_chunck(t_stack *stack , int min , int max);
+void    chunk_sort(t_stack **sa, t_stack **sb);
+
+
 
 
 #endif

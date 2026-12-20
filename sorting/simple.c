@@ -81,3 +81,6 @@ void simple_sort(t_stack **stack_a, t_stack **stack_b)
     while (*stack_b)
         pa(stack_a, stack_b);
 }
+
+
+0 -> 1 -> 2 
