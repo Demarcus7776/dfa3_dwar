@@ -32,6 +32,13 @@ int     get_max_pos(t_stack *stack);
 int     chunk_size(int size);
 int     count_chunck(t_stack *stack , int min , int max);
 void    chunk_sort(t_stack **sa, t_stack **sb);
+int     is_space(char c);
+size_t  ft_count_words(char const *s);
+char	**ft_split(char const *s);
+char    **parse_arguments(int ac, char **av);
+void	ft_free_words(char **split, size_t count);
+void	radix_sort(t_stack **stack_a, t_stack **stack_b);
+char	*ft_strdup(const char *s);
 
 
 

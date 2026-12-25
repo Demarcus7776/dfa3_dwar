@@ -7,6 +7,9 @@ int main(int ac, char **av)
 
     stack_a = NULL;
     stack_b = NULL;
+    char **numbers;
+
+    numbers = parse_arguments(ac, av);
 
     if (!validate_input(ac, av))
         return (write(2, "Error\n", 6), 1);
