@@ -1,56 +1,30 @@
 #include "push_swap.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-void    print_stack(t_stack *sa)
-{
-    t_stack *s;
-
-    s = sa;
-    while(s != NULL)
-    {
-        printf("%d\n", s -> val);
-        s = s -> next;
-    }
-}
-
-int main(void)
+int main(int ac, char **av)
 {
     t_stack *stack_a;
     t_stack *stack_b;
 
-    stack_a = malloc(sizeof(t_stack));
-    stack_a->val = 10;
-    stack_a->next = malloc(sizeof(t_stack));
+    stack_a = NULL;
+    stack_b = NULL;
 
-    stack_a->next->val = 20;
-    stack_a->next->next = malloc(sizeof(t_stack));
+    if (!validate_input(ac, av))
+        return (write(2, "Error\n", 6), 1);
 
-    stack_a->next->next->val = 30;
-    stack_a->next->next->next = NULL;
+    stack_a = initstack(ac, av);
+    if (!stack_a)
+        return (1);
 
+    if (is_sorted(stack_a))
+    {
+        ft_lstclear(&stack_a);
+        return (0);
+    }
 
-     stack_b = malloc(sizeof(t_stack));
-    stack_b->val = 40;
-    stack_b->next = malloc(sizeof(t_stack));
+    coord_cmp(stack_a);
+    adaptive_sort(&stack_a, &stack_b);
 
-    stack_b->next->val = 50;
-    stack_b->next->next = malloc(sizeof(t_stack));
-
-    stack_b->next->next->val = 60;
-    stack_b->next->next->next = NULL;
-
-    printf("stack_a\n");
-    print_stack(stack_a);
-    printf("stack_b\n");
-    print_stack(stack_b);
-
-    rrr(&stack_a, &stack_b);
-
-     printf("stack_a\n");
-    print_stack(stack_a);
-    printf("Stack B:\n");
-    print_stack(stack_b);
-
+    ft_lstclear(&stack_a);
+    ft_lstclear(&stack_b);
     return (0);
 }
