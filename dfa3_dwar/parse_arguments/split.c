@@ -5,14 +5,12 @@ static char	*ft_copy(char const *s, size_t start, size_t end)
 	char	*copy;
 	size_t	i;
 
-	copy = malloc((end - start + 1) * sizeof(char));
+	copy = malloc(end - start + 1);
 	if (!copy)
 		return (NULL);
 	i = 0;
 	while (start < end)
-	{.
 		copy[i++] = s[start++];
-	}
 	copy[i] = '\0';
 	return (copy);
 }
@@ -29,7 +27,7 @@ static int	ft_fill_split(char const *s, char **split)
 	{
 		while (is_space(s[i]))
 			i++;
-		if (s[i] == '\0')
+		if (!s[i])
 			break ;
 		start = i;
 		while (s[i] && !is_space(s[i]))
@@ -37,7 +35,8 @@ static int	ft_fill_split(char const *s, char **split)
 		split[j] = ft_copy(s, start, i);
 		if (!split[j])
 		{
-			ft_free_words(split, j);
+			while (j > 0)
+				free(split[--j]);
 			return (0);
 		}
 		j++;
@@ -49,13 +48,18 @@ static int	ft_fill_split(char const *s, char **split)
 char	**ft_split(char const *s)
 {
 	char	**split;
+	size_t	count;
 
 	if (!s)
 		return (NULL);
-	split = malloc((ft_count_words(s) + 1) * sizeof(char *));
+	count = ft_count_words(s);
+	split = malloc(sizeof(char *) * (count + 1));
 	if (!split)
 		return (NULL);
 	if (!ft_fill_split(s, split))
+	{
+		free(split);
 		return (NULL);
+	}
 	return (split);
 }
