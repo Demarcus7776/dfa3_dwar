@@ -84,29 +84,34 @@ static int  check_INT(char *str)
     return (1);
 }
 
-int validate_input(int ac, char **av)
+int validate_input(char **numbers)
 {
     int j;
     int k;
+    int count;
 
-    if (ac < 2)
+    if (!numbers || !numbers[0])
         return (0);
-    j = 1;
-    while (j < ac)
+    count = 0;
+	while (numbers[count])
+		count++;
+
+    j = 0;
+    while (numbers[j] != NULL)
     {
-        if (!is_number(av[j]))
+        if (!is_number(numbers[j]))
             return (0);
-        if (!check_INT(av[j]))
+        if (!check_INT(numbers[j]))
             return (0);
         j++;
     }
-    j = 1;
-    while (j < ac)
+    j = 0;
+    while (numbers[j] != NULL)
     {
         k = j + 1;
-        while (k < ac)
+        while (k < count)
         {
-            if (same_number(av[j], av[k]))
+            if (same_number(numbers[j], numbers[k]))
                 return (0);
             k++;
         }

@@ -10,7 +10,7 @@ static char	*ft_copy(char const *s, size_t start, size_t end)
 		return (NULL);
 	i = 0;
 	while (start < end)
-	{
+	{.
 		copy[i++] = s[start++];
 	}
 	copy[i] = '\0';
