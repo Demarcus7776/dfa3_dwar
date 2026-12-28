@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zanakhli <zanakhli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/28 20:59:07 by zanakhli          #+#    #+#             */
+/*   Updated: 2026/12/28 21:08:36 by zanakhli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	pb(t_stack **sa, t_stack **sb)
@@ -16,7 +28,7 @@ void	pb(t_stack **sa, t_stack **sb)
 
 void	pa(t_stack **sa, t_stack **sb)
 {
-	t_stack	*tmp;
+	t_stack		*tmp;
 
 	if (!sa || !sb || !*sb)
 		return ;

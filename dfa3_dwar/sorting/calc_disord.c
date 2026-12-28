@@ -1,23 +1,24 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   calc_disord.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zanakhli <zanakhli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/28 21:03:47 by zanakhli          #+#    #+#             */
+/*   Updated: 2026/12/28 21:03:48 by zanakhli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-double	calculate_disorder(t_stack *stack)
+static long long	count_inversions(t_stack *stack)
 {
 	t_stack		*tmp;
 	t_stack		*current;
 	long long	inversions;
-	long long	total_pairs;
-	long long	size;
 
 	inversions = 0;
-	size = 0;
-	tmp = stack;
-	while (tmp)
-	{
-		size++;
-		tmp = tmp->next;
-	}
-	if (size < 2)
-		return (0.0);
 	tmp = stack;
 	while (tmp)
 	{
@@ -30,6 +31,19 @@ double	calculate_disorder(t_stack *stack)
 		}
 		tmp = tmp->next;
 	}
-	total_pairs = size * (size - 1) / 2;
+	return (inversions);
+}
+
+double	calculate_disorder(t_stack *stack)
+{
+	long long	inversions;
+	long long	total_pairs;
+	int			size;
+
+	size = stack_size(stack);
+	if (size < 2)
+		return (0.0);
+	inversions = count_inversions(stack);
+	total_pairs = (long long)size * (size - 1) / 2;
 	return ((double)inversions / total_pairs);
 }

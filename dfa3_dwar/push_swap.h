@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zanakhli <zanakhli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/28 21:04:36 by zanakhli          #+#    #+#             */
+/*   Updated: 2026/12/28 21:04:38 by zanakhli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -18,15 +30,13 @@ typedef struct s_bench
 	int	rra;
 	int	rrb;
 	int	rrr;
-} t_bench;
+}	t_bench;
 
 typedef struct s_stack
 {
 	int				val;
 	struct s_stack	*next;
-} t_stack;
-
-extern t_bench	g_bench;
+}	t_stack;
 
 # define BENCH_SA 0
 # define BENCH_SB 1
@@ -65,6 +75,8 @@ char	**parse_arguments(int ac, char **av);
 char	*ft_strdup(const char *s);
 void	ft_free_words(char **split, size_t count);
 int		validate_input(int count, char **numbers);
+int		check_digits(char *str, long long limit);
+int		has_duplicate(int count, char **numbers);
 
 /* Stack management */
 t_stack	*initstack(int count, char **numbers);

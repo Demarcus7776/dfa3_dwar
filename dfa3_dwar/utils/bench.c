@@ -1,104 +1,95 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bench.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zanakhli <zanakhli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/28 21:04:24 by zanakhli          #+#    #+#             */
+/*   Updated: 2026/12/28 22:35:00 by zanakhli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-t_bench g_bench;
+static t_bench	*get_bench(int reset)
+{
+	static t_bench	bench;
+
+	if (reset)
+	{
+		bench.total = 0;
+		bench.sa = 0;
+		bench.sb = 0;
+		bench.ss = 0;
+		bench.pa = 0;
+		bench.pb = 0;
+		bench.ra = 0;
+		bench.rb = 0;
+		bench.rr = 0;
+		bench.rra = 0;
+		bench.rrb = 0;
+		bench.rrr = 0;
+	}
+	return (&bench);
+}
 
 void	init_bench(void)
 {
-	g_bench.total = 0;
-	g_bench.sa = 0;
-	g_bench.sb = 0;
-	g_bench.ss = 0;
-	g_bench.pa = 0;
-	g_bench.pb = 0;
-	g_bench.ra = 0;
-	g_bench.rb = 0;
-	g_bench.rr = 0;
-	g_bench.rra = 0;
-	g_bench.rrb = 0;
-	g_bench.rrr = 0;
+	get_bench(1);
 }
 
 void	bench_count(int operation)
 {
-	g_bench.total++;
-	if (operation == BENCH_SA)
-		g_bench.sa++;
-	else if (operation == BENCH_SB)
-		g_bench.sb++;
-	else if (operation == BENCH_SS)
-		g_bench.ss++;
-	else if (operation == BENCH_PA)
-		g_bench.pa++;
-	else if (operation == BENCH_PB)
-		g_bench.pb++;
-	else if (operation == BENCH_RA)
-		g_bench.ra++;
-	else if (operation == BENCH_RB)
-		g_bench.rb++;
-	else if (operation == BENCH_RR)
-		g_bench.rr++;
-	else if (operation == BENCH_RRA)
-		g_bench.rra++;
-	else if (operation == BENCH_RRB)
-		g_bench.rrb++;
-	else if (operation == BENCH_RRR)
-		g_bench.rrr++;
+	t_bench	*bench;
+
+	bench = get_bench(0);
+	if (operation >= BENCH_SA && operation <= BENCH_RRR)
+		((int *)&bench->sa)[operation]++;
+	bench->total++;
 }
 
-static void	put_text(char *str)
-{
-	while (*str)
-		write(2, str++, 1);
-}
-
-static void	put_unsigned(unsigned int n)
+static void	put_value(char *str, unsigned int n, int number)
 {
 	char	c;
 
-	if (n >= 10)
-		put_unsigned(n / 10);
-	c = '0' + n % 10;
-	write(2, &c, 1);
+	if (number == 0 || number == 2)
+	{
+		while (*str)
+			write(2, str++, 1);
+	}
+	if (number == 1 || number == 2)
+	{
+		if (n >= 10)
+			put_value(NULL, n / 10, 1);
+		c = '0' + n % 10;
+		write(2, &c, 1);
+	}
 }
 
 void	print_bench(double disorder, char *strategy, char *complexity)
 {
-	unsigned int	percentage;
+	unsigned int	p;
+	static char		*name[11] = {"\n[bench] sa: ", " sb: ", " ss: ", " pa: ",
+		" pb: ", "\n[bench] ra: ", " rb: ", " rr: ", " rra: ", " rrb: ",
+		" rrr: "};
 
-	percentage = (unsigned int)(disorder * 10000.0 + 0.5);
-	put_text("[bench] disorder: ");
-	put_unsigned(percentage / 100);
-	write(2, ".", 1);
-	if (percentage % 100 < 10)
-		write(2, "0", 1);
-	put_unsigned(percentage % 100);
-	put_text("%\n[bench] strategy: ");
-	put_text(strategy);
-	put_text(" / ");
-	put_text(complexity);
-	put_text("\n[bench] total_ops: ");
-	put_unsigned(g_bench.total);
-	put_text("\n[bench] sa: ");
-	put_unsigned(g_bench.sa);
-	put_text(" sb: ");
-	put_unsigned(g_bench.sb);
-	put_text(" ss: ");
-	put_unsigned(g_bench.ss);
-	put_text(" pa: ");
-	put_unsigned(g_bench.pa);
-	put_text(" pb: ");
-	put_unsigned(g_bench.pb);
-	put_text("\n[bench] ra: ");
-	put_unsigned(g_bench.ra);
-	put_text(" rb: ");
-	put_unsigned(g_bench.rb);
-	put_text(" rr: ");
-	put_unsigned(g_bench.rr);
-	put_text(" rra: ");
-	put_unsigned(g_bench.rra);
-	put_text(" rrb: ");
-	put_unsigned(g_bench.rrb);
-	put_text(" rrr: ");
-	put_unsigned(g_bench.rrr);
+	p = (unsigned int)(disorder * 10000.0 + 0.5);
+	put_value("[bench] disorder: ", p / 100, 2);
+	put_value(".", 0, 0);
+	if (p % 100 < 10)
+		put_value("0", 0, 0);
+	put_value(NULL, p % 100, 1);
+	put_value("%\n[bench] strategy: ", 0, 0);
+	put_value(strategy, 0, 0);
+	put_value(" / ", 0, 0);
+	put_value(complexity, 0, 0);
+	put_value("\n[bench] total_ops: ", get_bench(0)->total, 2);
+	p = 0;
+	while (p < 11)
+	{
+		put_value(name[p], ((unsigned int *)&get_bench(0)->sa)[p], 2);
+		p++;
+	}
 	write(2, "\n", 1);
 }

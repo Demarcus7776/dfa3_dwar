@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   split.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zanakhli <zanakhli@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/28 21:03:37 by zanakhli          #+#    #+#             */
+/*   Updated: 2026/12/28 21:03:38 by zanakhli         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static char	*ft_copy(char const *s, size_t start, size_t end)
@@ -13,6 +25,12 @@ static char	*ft_copy(char const *s, size_t start, size_t end)
 		copy[i++] = s[start++];
 	copy[i] = '\0';
 	return (copy);
+}
+
+static void	free_split(char **split, size_t j)
+{
+	while (j > 0)
+		free(split[--j]);
 }
 
 static int	ft_fill_split(char const *s, char **split)
@@ -34,11 +52,7 @@ static int	ft_fill_split(char const *s, char **split)
 			i++;
 		split[j] = ft_copy(s, start, i);
 		if (!split[j])
-		{
-			while (j > 0)
-				free(split[--j]);
-			return (0);
-		}
+			return (free_split(split, j), 0);
 		j++;
 	}
 	split[j] = NULL;

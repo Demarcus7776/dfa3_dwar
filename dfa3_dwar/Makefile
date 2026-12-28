@@ -5,6 +5,7 @@ INCLUDES = -I.
 
 SRCS = src/main.c \
 	validation/validation.c \
+	validation/validation_utils.c \
 	parse_arguments/help_functions.c \
 	parse_arguments/parse_arguments.c \
 	parse_arguments/split.c \
