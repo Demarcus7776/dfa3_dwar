@@ -45,6 +45,12 @@ void	bench_count(int operation)
 		g_bench.rrr++;
 }
 
+static void	put_text(char *str)
+{
+	while (*str)
+		write(2, str++, 1);
+}
+
 static void	put_unsigned(unsigned int n)
 {
 	char	c;
@@ -55,42 +61,44 @@ static void	put_unsigned(unsigned int n)
 	write(2, &c, 1);
 }
 
-static void	put_label(char *label, unsigned int value)
-{
-	while (*label)
-		write(2, label++, 1);
-	put_unsigned(value);
-	write(2, "\n", 1);
-}
-
 void	print_bench(double disorder, char *strategy, char *complexity)
 {
 	unsigned int	percentage;
 
 	percentage = (unsigned int)(disorder * 10000.0 + 0.5);
-	write(2, "Disorder: ", 10);
+	put_text("[bench] disorder: ");
 	put_unsigned(percentage / 100);
 	write(2, ".", 1);
 	if (percentage % 100 < 10)
 		write(2, "0", 1);
 	put_unsigned(percentage % 100);
-	write(2, "%\nStrategy: ", 12);
-	while (*strategy)
-		write(2, strategy++, 1);
-	write(2, "\nComplexity: ", 13);
-	while (*complexity)
-		write(2, complexity++, 1);
+	put_text("%\n[bench] strategy: ");
+	put_text(strategy);
+	put_text(" / ");
+	put_text(complexity);
+	put_text("\n[bench] total_ops: ");
+	put_unsigned(g_bench.total);
+	put_text("\n[bench] sa: ");
+	put_unsigned(g_bench.sa);
+	put_text(" sb: ");
+	put_unsigned(g_bench.sb);
+	put_text(" ss: ");
+	put_unsigned(g_bench.ss);
+	put_text(" pa: ");
+	put_unsigned(g_bench.pa);
+	put_text(" pb: ");
+	put_unsigned(g_bench.pb);
+	put_text("\n[bench] ra: ");
+	put_unsigned(g_bench.ra);
+	put_text(" rb: ");
+	put_unsigned(g_bench.rb);
+	put_text(" rr: ");
+	put_unsigned(g_bench.rr);
+	put_text(" rra: ");
+	put_unsigned(g_bench.rra);
+	put_text(" rrb: ");
+	put_unsigned(g_bench.rrb);
+	put_text(" rrr: ");
+	put_unsigned(g_bench.rrr);
 	write(2, "\n", 1);
-	put_label("Total operations: ", g_bench.total);
-	put_label("sa: ", g_bench.sa);
-	put_label("sb: ", g_bench.sb);
-	put_label("ss: ", g_bench.ss);
-	put_label("pa: ", g_bench.pa);
-	put_label("pb: ", g_bench.pb);
-	put_label("ra: ", g_bench.ra);
-	put_label("rb: ", g_bench.rb);
-	put_label("rr: ", g_bench.rr);
-	put_label("rra: ", g_bench.rra);
-	put_label("rrb: ", g_bench.rrb);
-	put_label("rrr: ", g_bench.rrr);
 }

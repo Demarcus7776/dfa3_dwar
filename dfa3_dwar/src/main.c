@@ -110,32 +110,32 @@ int	main(int ac, char **av)
 	disorder = calculate_disorder(stack_a);
 	if (mode == 1)
 	{
-		strategy = "Simple";
+		strategy = "simple";
 		complexity = "O(n^2)";
 	}
 	else if (mode == 2)
 	{
-		strategy = "Medium";
+		strategy = "medium";
 		complexity = "O(n sqrt(n))";
 	}
 	else if (mode == 4)
 	{
-		strategy = "Complex";
+		strategy = "complex";
 		complexity = "O(n log n)";
 	}
 	else if (disorder < 0.20)
 	{
-		strategy = "Adaptive (Simple)";
+		strategy = "simple";
 		complexity = "O(n^2)";
 	}
 	else if (disorder < 0.50)
 	{
-		strategy = "Adaptive (Medium)";
+		strategy = "medium";
 		complexity = "O(n sqrt(n))";
 	}
 	else
 	{
-		strategy = "Adaptive (Complex)";
+		strategy = "complex";
 		complexity = "O(n log n)";
 	}
 	init_bench();
